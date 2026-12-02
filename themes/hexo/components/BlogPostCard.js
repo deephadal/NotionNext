@@ -27,7 +27,9 @@ const BlogPostCard = ({ index, post, showSummary, siteInfo }) => {
     key={post.id}
     id='blog-post-card'
     className={`group flex justify-between md:flex-row flex-col-reverse shadow-sm ${siteConfig('HEXO_POST_LIST_IMG_CROSSOVER', null, CONFIG) && index % 2 === 1 ? 'md:flex-row-reverse' : ''}
-                overflow-hidden border dark:border-black rounded-xl bg-white dark:bg-hexo-black-gray`}>
+            overflow-hidden border dark:border-black rounded-xl bg-white dark:bg-hexo-black-gray
+            md:max-h-72`}
+>
     {/* 文字内容 */}
     <BlogPostCardInfo
       index={index}
@@ -37,9 +39,9 @@ const BlogPostCard = ({ index, post, showSummary, siteInfo }) => {
       showSummary={showSummary}
     />
 
-    {/* 图片封面 - 重点改动：容器加aspect，删掉固定h-56 */}
+    {/* 图片封面：4/5 比例 */}
     {showPageCover && (
-      <div className='md:w-5/12 overflow-hidden aspect-[4/5]'>
+      <div className='md:w-1/3 overflow-hidden aspect-[4/5]'>
         <SmartLink href={post?.href}>
           <LazyImage
             priority={index === 1}
@@ -52,6 +54,7 @@ const BlogPostCard = ({ index, post, showSummary, siteInfo }) => {
     )}
   </div>
 </div>
+
 
   )
 }
