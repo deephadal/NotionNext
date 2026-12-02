@@ -123,22 +123,15 @@ const LayoutBase = props => {
 const LayoutIndex = props => {
   const { notice } = props
   return (
-    <>
-      {/* 产品中心 */}
-      <ProductCenter {...props} />
-
-      {/* 首页企业/品牌介绍 这里展示公告 */}
-      {notice && (
-        <div id='brand-introduction' className='w-full'>
-          <div className='w-full text-center text-4xl font-bold pt-12'>
-            {notice.title}
-          </div>
-          <NotionPage post={notice} className='text-2xl text-justify' />
-        </div>
+    <div className='bg-white border-[#D2232A] p-4'>
+      <SlotBar {...props} />
+      {siteConfig('POST_LIST_STYLE') === 'page' ? (
+        <BlogPostListPage {...props} />
+      ) : (
+        <BlogPostListScroll {...props} />
       )}
+    </div>
 
-      {/* 铺开导航菜单 */}
-    </>
   )
 }
 
