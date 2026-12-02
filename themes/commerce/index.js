@@ -97,11 +97,11 @@ const LayoutBase = props => {
               {/* 主区上部嵌入 */}
               {slotTop}
 
-              {children}
+
             </Transition>
           </div>
 
-          {slotRight}
+
         </div>
       </main>
 
@@ -150,7 +150,7 @@ const LayoutIndex = props => {
 const LayoutPostList = props => {
   return (
     <div className='bg-white border-[#D2232A] p-4'>
-      <SlotBar {...props} />
+
       {siteConfig('POST_LIST_STYLE') === 'page' ? (
         <BlogPostListPage {...props} />
       ) : (
