@@ -28,7 +28,7 @@ const BlogPostCard = ({ index, post, showSummary, siteInfo }) => {
     id='blog-post-card'
     className={`group flex justify-between md:flex-row flex-col-reverse shadow-sm ${siteConfig('HEXO_POST_LIST_IMG_CROSSOVER', null, CONFIG) && index % 2 === 1 ? 'md:flex-row-reverse' : ''}
             overflow-hidden border dark:border-black rounded-xl bg-white dark:bg-hexo-black-gray
-            md:max-h-72`}
+            md:h-72`}
 >
     {/* 文字内容 */}
     <BlogPostCardInfo
@@ -39,21 +39,24 @@ const BlogPostCard = ({ index, post, showSummary, siteInfo }) => {
       showSummary={showSummary}
     />
 
-    {/* 图片封面：4/5 比例 */}
+    {/* 图片封面：卡片高固定72，内部图片盒子强制4/5，居中 */}
     {showPageCover && (
-      <div className='md:w-1/3 overflow-hidden aspect-[4/5]'>
-        <SmartLink href={post?.href}>
-          <LazyImage
-            priority={index === 1}
-            alt={post?.title}
-            src={post?.pageCoverThumbnail}
-            className='w-full h-full object-cover object-center group-hover:scale-110 duration-500'
-          />
-        </SmartLink>
+      <div className='md:w-1/4 h-full flex items-center justify-center overflow-hidden'>
+        <div className='w-full aspect-[4/5] overflow-hidden'>
+          <SmartLink href={post?.href}>
+            <LazyImage
+              priority={index === 1}
+              alt={post?.title}
+              src={post?.pageCoverThumbnail}
+              className='w-full h-full object-cover object-center group-hover:scale-110 duration-500'
+            />
+          </SmartLink>
+        </div>
       </div>
     )}
   </div>
 </div>
+
 
 
   )
